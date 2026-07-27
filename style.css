@@ -14,8 +14,8 @@ body {
 
 /* Cabeçalho */
 header {
-    background-color: #800020; /* Vinho */
-    color: #ffffff;
+    background-color: #cf5976da; /* Vinho */
+    color: #c7a0a0;
     padding: 1.2rem 2rem;
     display: flex;
     justify-content: space-between;
