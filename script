@@ -1,4 +1,4 @@
-// Alternar Tema Claro / Escuro
+// 1. Alternar Modo Claro / Escuro
 const themeToggleBtn = document.getElementById('toggle-theme');
 
 themeToggleBtn.addEventListener('click', () => {
@@ -11,13 +11,13 @@ themeToggleBtn.addEventListener('click', () => {
   }
 });
 
-// Gerador de Mensagens Motivacionais / Acolhimento
+// 2. Gerador de Mensagens Motivacionais
 const frases = [
   "Sua voz tem valor. Nunca tenha medo de pedir ajuda!",
   "Gentileza transforma ambientes. Seja o apoio de alguém hoje.",
-  "Está tudo bem dar um passo de cada vez. Cuide do seu tempo.",
-  "Respeitar as diferenças é o primeiro passo para um mundo melhor.",
-  "Você é mais forte do que imagina e não precisa carregar tudo sozinho(a)."
+  "Está tudo bem dar um passo de cada vez. Respeite o seu tempo.",
+  "Respeitar as diferenças torna nossa escola mais rica e humana.",
+  "Você não precisa carregar todas as suas preocupações sozinho(a)."
 ];
 
 const btnPhrase = document.getElementById('btn-phrase');
@@ -26,4 +26,40 @@ const phraseDisplay = document.getElementById('phrase-display');
 btnPhrase.addEventListener('click', () => {
   const randomIndex = Math.floor(Math.random() * frases.length);
   phraseDisplay.textContent = `"${frases[randomIndex]}"`;
+});
+
+// 3. Termômetro de Emoções
+const moodButtons = document.querySelectorAll('.btn-mood');
+const moodFeedback = document.getElementById('mood-feedback');
+
+const respostasEmoções = {
+  "Bem! 🌟": "Que ótimo! Aproveite o dia para espalhar essa boa energia com seus colegas.",
+  "Ansioso(a) 🍃": "Respire fundo por 4 segundos e solte devagar. Um passo de cada vez!",
+  "Cansado(a) ☕": "Lembre-se de fazer pausas nos estudos. Descanso também é importante.",
+  "Triste 💙": "Sua emoção é válida. Se precisar, converse com alguém de sua confiança."
+};
+
+moodButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const mood = button.getAttribute('data-mood');
+    moodFeedback.textContent = respostasEmoções[mood];
+  });
+});
+
+// 4. Quiz Interativo
+const quizButtons = document.querySelectorAll('.btn-quiz');
+const quizResult = document.getElementById('quiz-result');
+
+quizButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const isCorrect = button.getAttribute('data-correct') === 'true';
+    
+    if (isCorrect) {
+      quizResult.textContent = "✅ Exato! Apoiar quem precisa e avisar um responsável é a melhor atitude.";
+      quizResult.style.color = "#4caf50";
+    } else {
+      quizResult.textContent = "❌ Tente novamente. Atitudes passivas ou de deboche aumentam o problema.";
+      quizResult.style.color = "#f44336";
+    }
+  });
 });
