@@ -1,118 +1,223 @@
-/* Configurações Gerais */
+/* Variáveis de Cores (Off-white e Azul Claro por padrão) */
+:root {
+    --bg-color: #faf9f6;          /* Off-white */
+    --card-bg: #ffffff;           /* Branco puro para destaques */
+    --primary-color: #89cff0;     /* Azul claro */
+    --accent-color: #4a90e2;      /* Azul um pouco mais forte para detalhes */
+    --text-color: #2c3e50;        /* Escuro para leitura confortável */
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* Modo Escuro */
+body.dark-mode {
+    --bg-color: #1a1e24;          /* Fundo escuro suave */
+    --card-bg: #282c34;          /* Card escuro */
+    --primary-color: #3a6073;     /* Azul fechado */
+    --accent-color: #70a1ff;      /* Azul claro para destaque no escuro */
+    --text-color: #e0e6ed;        /* Texto claro */
+    --shadow: rgba(0, 0, 0, 0.4);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 body {
-    background-color: #ffffff;
-    color: #333333;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     line-height: 1.6;
 }
 
 /* Cabeçalho */
 header {
-    background-color: #cf5976da; /* Vinho */
-    color: #c7a0a0;
-    padding: 1.2rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 1.2rem 8%;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 10px var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-header .logo {
+.logo {
     font-size: 1.5rem;
     font-weight: bold;
 }
 
-header nav ul {
+.logo span {
+    color: var(--accent-color);
+}
+
+nav ul {
     display: flex;
     list-style: none;
-    gap: 1.5rem;
+    gap: 20px;
 }
 
-header nav a {
-    color: #ffffff;
+nav a {
     text-decoration: none;
-    font-weight: 500;
-    transition: opacity 0.3s;
+    color: var(--text-color);
+    font-weight: 600;
 }
 
-header nav a:hover {
-    opacity: 0.8;
+#toggle-theme {
+    background-color: var(--primary-color);
+    border: none;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-/* Seção Principal (Hero) */
+/* Hero Section */
 .hero {
-    background-color: #fcf8f9; /* Fundo suave */
-    padding: 4rem 2rem;
-    min-height: 80vh;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 4rem 8%;
+    gap: 2rem;
 }
 
-.hero-container {
-    max-width: 1100px;
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-    flex-wrap: wrap;
+.hero-text {
+    max-width: 50%;
 }
 
-.hero-texto {
-    flex: 1;
-    min-width: 300px;
+.hero-text h1 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
 }
 
-.hero-texto h1 {
-    color: #800020; /* Vinho */
-    font-size: 2.8rem;
+.hero-text p {
+    font-size: 1.2rem;
     margin-bottom: 1.5rem;
-    line-height: 1.2;
 }
 
-.mensagem-acolhimento {
-    font-size: 1.15rem;
-    color: #4a4a4a;
-    margin-bottom: 2rem;
-}
-
-.btn-principal {
+.btn-primary {
     display: inline-block;
-    background-color: #800020; /* Vinho */
-    color: #ffffff;
-    padding: 0.8rem 1.8rem;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 10px 24px;
     border-radius: 25px;
     text-decoration: none;
     font-weight: bold;
-    transition: background-color 0.3s, transform 0.2s;
 }
 
-.btn-principal:hover {
-    background-color: #5c0017;
-    transform: translateY(-2px);
+.hero-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px var(--shadow);
 }
 
-.hero-imagem {
-    flex: 1;
-    min-width: 300px;
+hr {
+    border: none;
+    height: 1px;
+    background-color: var(--primary-color);
+    margin: 0 8%;
+    opacity: 0.5;
+}
+
+/* Informações e Cards */
+.info-section {
+    padding: 4rem 8%;
     text-align: center;
 }
 
-.hero-imagem svg {
-    max-width: 100%;
-    height: auto;
+.info-section h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: var(--card-bg);
+    flex: 1;
+    min-width: 250px;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow);
+    text-align: left;
+    border-top: 4px solid var(--accent-color);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    margin-bottom: 0.8rem;
+    color: var(--accent-color);
+}
+
+/* Seção de Ajuda */
+.help-section {
+    padding: 3rem 8%;
+    background-color: var(--card-bg);
+    margin: 2rem 8%;
     border-radius: 15px;
-    box-shadow: 0 10px 20px rgba(128, 0, 32, 0.15);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.help-box ul {
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+.help-box li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.help-box a {
+    color: var(--accent-color);
+    font-weight: bold;
 }
 
 /* Rodapé */
 footer {
-    background-color: #800020;
-    color: #ffffff;
     text-align: center;
     padding: 1.5rem;
+    background-color: var(--card-bg);
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--shadow);
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .cards-container {
+        flex-direction: column;
+    }
 }
