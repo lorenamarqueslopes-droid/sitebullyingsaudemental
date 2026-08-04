@@ -3,209 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Espaço Acolher | Apoio ao Estudante</title>
+  <title>Teste de Botões</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <div class="logo">
-      <span>💙</span> Espaço Acolher
-    </div>
-    <button id="toggle-theme" class="btn-theme">🌙 Modo Escuro</button>
-  </header>
+  <div class="card">
+    <button id="btn-tema">🌙 Mudar Tema</button>
 
-  <section class="hero">
-    <div class="hero-text">
-      <span class="badge">Portal de Apoio ao Estudante</span>
-      <h1>Respeito, Empatia e Acolhimento</h1>
-      <p>Um espaço seguro criado para informar, apoiar e fortalecer a convivência no ambiente escolar e digital.</p>
-    </div>
-  </section>
-
-  <main class="main-container">
+    <h2>Teste de Cliques 🖱️</h2>
     
-    <nav class="tabs-nav">
-      <button class="tab-btn active" data-tab="inicio">🏠 Início</button>
-      <button class="tab-btn" data-tab="bullying">🛡️ Combate ao Bullying</button>
-      <button class="tab-btn" data-tab="saude">🧠 Saúde Emocional</button>
-      <button class="tab-btn" data-tab="cyber">💻 Segurança Digital</button>
-      <button class="tab-btn" data-tab="interativo">🎮 Espaço Interativo & Quiz</button>
-      <button class="tab-btn" data-tab="ajuda">📞 Onde Buscar Ajuda</button>
-    </nav>
+    <button id="btn-ola">Clique em mim!</button>
+    <p id="texto-ola"></p>
 
-    <div class="tab-content-container">
+    <hr>
 
-      <article id="inicio" class="tab-content active">
-        <h2>Bem-vindo ao Espaço Acolher</h2>
-        <div class="grid-2">
-          <div>
-            <p>Este portal foi desenvolvido para ser o seu guia e ponto de apoio na escola. Sabemos que a rotina escolar traz desafios diários, e ninguém precisa passar por eles sozinho.</p>
-            <h3>Objetivos do Portal:</h3>
-            <ul class="styled-list">
-              <li>Oferecer orientações claras e confiáveis sobre questões sociais e emocionais.</li>
-              <li>Promover uma cultura de respeito e não-violência no ambiente escolar.</li>
-              <li>Facilitar o acesso a canais de ajuda sigilosos e gratuitos.</li>
-            </ul>
-          </div>
-          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Estudantes conversando" class="img-responsive">
-        </div>
-      </article>
-
-      <article id="bullying" class="tab-content">
-        <h2>Entendendo e Combatendo o Bullying</h2>
-        <p class="subtitle">Informação e ação contra o preconceito e a violência sistemática.</p>
-        
-        <div class="topics-grid">
-          <div class="topic-card">
-            <h3>📌 O que é Bullying?</h3>
-            <p>Trata-se de todo ato de violência física ou psicológica, intencional e repetitivo, praticado por um ou mais indivíduos contra uma pessoa sem motivação evidente.</p>
-          </div>
-
-          <div class="topic-card">
-            <h3>🔍 Formas de Manifestação</h3>
-            <ul>
-              <li><strong>Verbal:</strong> Insultos, apelidos pejorativos, piadas ofensivas.</li>
-              <li><strong>Físico:</strong> Empurrões, beliscões, agressões ou danos a pertences.</li>
-              <li><strong>Psicológico:</strong> Ameaças, chantagem, exclusão deliberada e humilhação.</li>
-              <li><strong>Relacional:</strong> Espalhar boatos e isolar a vítima socialmente.</li>
-            </ul>
-          </div>
-
-          <div class="topic-card">
-            <h3>🚨 Sinais de Alerta</h3>
-            <p>Mudanças repentinas no rendimento escolar, isolamento nos intervalos, recusa em ir à escola, tristeza sem explicação evidente e alterações no sono.</p>
-          </div>
-
-          <div class="topic-card">
-            <h3>👥 O Papel da Testemunha</h3>
-            <p>Se você presencia bullying, não seja cúmplice com risadas ou silêncio. Acolha quem sofreu a agressão e denuncie a um professor ou coordenador.</p>
-          </div>
-        </div>
-      </article>
-
-      <article id="saude" class="tab-content">
-        <h2>Cuidando da sua Saúde Emocional</h2>
-        <p class="subtitle">Dicas práticas para manter o equilíbrio emocional durante a jornada escolar.</p>
-
-        <div class="accordion">
-          <details open>
-            <summary>🌱 1. Autocuidado e Rotina</summary>
-            <p>Mantenha horários regulares para dormir e estudar. Pratique esportes ou hobbies que tragam relaxamento fora da rotina escolar.</p>
-          </details>
-
-          <details>
-            <summary>💬 2. Reconhecimento e Expressão de Emoções</summary>
-            <p>Aprenda a dar nome ao que sente. Sentir ansiedade ou tristeza às vezes é normal; o importante é não guardar sentimentos intensos só para você.</p>
-          </details>
-
-          <details>
-            <summary>🛡️ 3. Estabelecendo Limites Saudáveis</summary>
-            <p>Diga "não" quando sentir sobrecarga. Respeite o seu tempo e não se compare constantemente com a rotina ou notas de outros colegas.</p>
-          </details>
-
-          <details>
-            <summary>🤝 4. Rede de Apoio Interna e Externa</summary>
-            <p>Cultive amizades em que você possa ser autêntico. Identifique adultos na escola (professores, orientação educacional) que transmitem confiança.</p>
-          </details>
-        </div>
-      </article>
-
-      <article id="cyber" class="tab-content">
-        <h2>Cyberbullying e Segurança Digital</h2>
-        <div class="grid-2">
-          <div>
-            <h3>Como se Proteger na Rede?</h3>
-            <ul class="styled-list">
-              <li><strong>Privacidade:</strong> Não compartilhe senhas, dados pessoais ou fotos íntimas.</li>
-              <li><strong>Evidências:</strong> Em caso de ofensas virtuais, tire *print* (captura de tela) de tudo. O registro é fundamental para denúncias.</li>
-              <li><strong>Bloqueio:</strong> Utilize as ferramentas de bloqueio e denúncia das redes sociais.</li>
-              <li><strong>Pense antes de postar:</strong> Lembre-se que o impacto do que é publicado na internet é permanente e real.</li>
-            </ul>
-          </div>
-          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Uso seguro da tecnologia" class="img-responsive">
-        </div>
-      </article>
-
-      <article id="interativo" class="tab-content">
-        <h2>Espaço Interativo</h2>
-        <p class="subtitle">Conecte-se com você mesmo e teste seus conhecimentos com nosso quiz!</p>
-
-        <div class="interactive-grid">
-          
-          <div class="interactive-card">
-            <h3>💌 Gerador de Acolhimento</h3>
-            <p id="phrase-display">Precisa de um incentivo hoje?</p>
-            <button id="btn-phrase" class="btn-action">Receber Mensagem</button>
-          </div>
-
-          <div class="interactive-card">
-            <h3>📊 Check-in Emocional</h3>
-            <p>Selecione seu estado atual:</p>
-            <div class="mood-options">
-              <button class="btn-mood" data-msg="Que excelente! Compartilhe sua energia com quem precisa.">😊 Tranquilo</button>
-              <button class="btn-mood" data-msg="Respire fundo de 1 a 4. Lembre-se de focar no momento presente.">🍃 Ansioso</button>
-              <button class="btn-mood" data-msg="Faça uma pausa. Seu corpo e sua mente precisam de descanso.">☕ Sobrecarregado</button>
-            </div>
-            <p id="mood-result" class="result-text"></p>
-          </div>
-
-        </div>
-
-        <div class="quiz-container">
-          <h3>🎯 Quiz: O Quanto Você Sabe Sobre Bullying e Empatia?</h3>
-          
-          <div id="quiz-screen">
-            <p id="quiz-counter" class="quiz-counter">Pergunta 1 de 3</p>
-            <p id="quiz-question-text" class="quiz-question">Perguntas carregando...</p>
-            
-            <div id="quiz-options-container" class="quiz-options-container">
-              </div>
-
-            <p id="quiz-feedback" class="result-text"></p>
-            <button id="btn-next-quiz" class="btn-action" style="display: none; margin-top: 1rem;">Próxima Pergunta ➔</button>
-          </div>
-
-          <div id="quiz-final-screen" style="display: none; text-align: center;">
-            <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Quiz Concluído! 🎉</h4>
-            <p id="quiz-score-text" style="font-size: 1.1rem; margin-bottom: 1rem;"></p>
-            <button id="btn-restart-quiz" class="btn-action">Refazer Quiz</button>
-          </div>
-        </div>
-
-      </article>
-
-      <article id="ajuda" class="tab-content">
-        <h2>Canais Oficiais de Apoio</h2>
-        <p>Você não precisa enfrentar momentos difíceis sozinho. Guarde estes contatos:</p>
-
-        <div class="help-grid">
-          <div class="help-card">
-            <h3>📞 CVV - Centro de Valorização da Vida</h3>
-            <p>Apoio emocional gratuito, sigiloso e disponível 24 horas.</p>
-            <span class="highlight-tag">Ligue 188</span>
-          </div>
-
-          <div class="help-card">
-            <h3>🌐 SaferNet Brasil</h3>
-            <p>Canal de ajuda contra crimes cibernéticos e suporte ao cyberbullying.</p>
-            <a href="https://new.safernet.org.br/" target="_blank" class="link-btn">Acessar SaferNet</a>
-          </div>
-
-          <div class="help-card">
-            <h3>🏫 Apoio na Unidade Escolar</h3>
-            <p>Procure a Equipe Pedagógica, Orientação Educacional ou seu Professor Tutor.</p>
-            <span class="highlight-tag">Atendimento Presencial</span>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Espaço Acolher | Portal Informativo de Apoio ao Estudante</p>
-  </footer>
+    <button id="btn-frase">Gerar Frase do Dia</button>
+    <p id="texto-frase"></p>
+  </div>
 
   <script src="script.js"></script>
 </body>

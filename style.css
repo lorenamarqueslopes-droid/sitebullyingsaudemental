@@ -303,4 +303,89 @@ footer {
   .tab-btn {
     border-radius: 6px;
   }
+}/* Estilo Padrão (Claro) */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  transition: 0.3s;
 }
+
+/* Estilo do Modo Escuro */
+body.dark {
+  background-color: #1e293b;
+  color: #fff;
+}
+
+.card {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 350px;
+  width: 100%;
+}
+
+body.dark .card {
+  background-color: #0f172a;
+}
+
+button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 8px 0;
+  transition: 0.2s;
+}
+
+button:hover {
+  background-color: #2563eb;
+}
+
+p {
+  font-weight: bold;
+  min-height: 24px;
+}// --- 1. BOTÃO PARA MOSTRAR UMA MENSAGEM ---
+const btnOla = document.getElementById('btn-ola');
+const textoOla = document.getElementById('texto-ola');
+
+btnOla.addEventListener('click', function() {
+  textoOla.textContent = "✅ O botão funcionou perfeitamente!";
+  textoOla.style.color = "#10b981"; // Muda a cor do texto para verde
+});
+
+
+// --- 2. BOTÃO PARA GERAR MENSAGENS ALEATÓRIAS ---
+const btnFrase = document.getElementById('btn-frase');
+const textoFrase = document.getElementById('texto-frase');
+
+const frases = [
+  "Você é capaz de aprender tudo!",
+  "Pequenos passos todos os dias.",
+  "Respeito e empatia mudam o mundo."
+];
+
+btnFrase.addEventListener('click', function() {
+  // Escolhe uma posição aleatória da lista
+  const posicaoAleatoria = Math.floor(Math.random() * frases.length);
+  textoFrase.textContent = frases[posicaoAleatoria];
+});
+
+
+// --- 3. BOTÃO PARA ALTERNAR O MODO ESCURO ---
+const btnTema = document.getElementById('btn-tema');
+
+btnTema.addEventListener('click', function() {
+  // Liga ou desliga a classe 'dark' no <body>
+  document.body.classList.toggle('dark');
+});
