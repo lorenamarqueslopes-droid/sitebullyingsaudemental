@@ -1,0 +1,29 @@
+// Alternar Tema Claro / Escuro
+const themeToggleBtn = document.getElementById('toggle-theme');
+
+themeToggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+  
+  if (document.body.classList.contains('dark-mode')) {
+    themeToggleBtn.textContent = '☀️ Modo Claro';
+  } else {
+    themeToggleBtn.textContent = '🌙 Modo Escuro';
+  }
+});
+
+// Gerador de Mensagens Motivacionais / Acolhimento
+const frases = [
+  "Sua voz tem valor. Nunca tenha medo de pedir ajuda!",
+  "Gentileza transforma ambientes. Seja o apoio de alguém hoje.",
+  "Está tudo bem dar um passo de cada vez. Cuide do seu tempo.",
+  "Respeitar as diferenças é o primeiro passo para um mundo melhor.",
+  "Você é mais forte do que imagina e não precisa carregar tudo sozinho(a)."
+];
+
+const btnPhrase = document.getElementById('btn-phrase');
+const phraseDisplay = document.getElementById('phrase-display');
+
+btnPhrase.addEventListener('click', () => {
+  const randomIndex = Math.floor(Math.random() * frases.length);
+  phraseDisplay.textContent = `"${frases[randomIndex]}"`;
+});

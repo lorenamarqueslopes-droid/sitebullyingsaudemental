@@ -1,90 +1,57 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Acolher | Apoio Estudantil</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espaço Acolher | Portal de Apoio ao Estudante</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <div class="logo">Portal <span>Acolher</span></div>
-        <nav>
-            <ul>
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#ajuda">Onde Buscar Ajuda</a></li>
-            </ul>
-        </nav>
-        <button id="toggle-theme">🌙 Tema Escuro</button>
-    </header>
+  <header>
+    <div class="logo">
+      <h1>Espaço Acolher</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#bullying">Bullying</a></li>
+        <li><a href="#saude-emocional">Saúde Emocional</a></li>
+        <li><a href="#ajuda">Canais de Ajuda</a></li>
+      </ul>
+    </nav>
+    <button id="toggle-theme" class="btn-theme">🌙 Modo Escuro</button>
+  </header>
 
-    <section id="inicio" class="hero">
-        <div class="hero-text">
-            <h1>Você não está sozinho.</h1>
-            <p>Um espaço seguro de escuta, informação e acolhimento sobre saúde mental e combate ao bullying.</p>
-            <a href="#sobre" class="btn-primary">Saiba mais</a>
-        </div>
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Grupo de jovens abraçados e sorrindo">
-        </div>
-    </section>
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <h2>Você não está sozinho. Estamos aqui com você!</h2>
+      <p>Um ambiente seguro para aprender, encontrar apoio e cultivar a empatia e o respeito no nosso dia a dia escolar.</p>
+      <a href="#ajuda" class="btn-primary">Preciso de Apoio</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Estudantes unidos e sorrindo">
+    </div>
+  </section>
 
-    <hr>
+  <hr>
 
-    <section id="sobre" class="info-section">
-        <h2>Entendendo a Sua Saúde e Bem-Estar</h2>
-        <p class="subtitle">Informações importantes que todo estudante precisa saber.</p>
-
-        <div class="cards-container">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Apoio e conversa">
-                <h3>O que é Bullying?</h3>
-                <p>Bullying é todo comportamento agressivo, intencional e repetitivo que ocorre sem motivação evidente, praticado por um ou mais estudantes, causando dor e angústia.</p>
-            </div>
-
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=400&q=80" alt="Jovem relaxando e cuidando da mente">
-                <h3>Cuidando da Mente</h3>
-                <p>Sentir ansiedade, tristeza ou pressão com os estudos é normal, mas você não precisa carregar tudo sozinho. Cuidar da mente é tão importante quanto cuidar do corpo.</p>
-            </div>
-
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=400&q=80" alt="Mãos dadas em sinal de apoio">
-                <h3>Como ser um Aliado</h3>
-                <p>Não seja um espectador passivo. Se presenciar bullying, ofereça apoio à vítima, não espalhe boatos e avise um adulto ou responsável de confiança na escola.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="ajuda" class="help-section">
-        <h2>Precisa conversar? Há ajuda disponível!</h2>
-        <p>Se você estiver passando por um momento difícil, procure orientação imediatamente:</p>
+  <section id="bullying" class="content-section">
+    <h2>Entendendo e Combatendo o Bullying</h2>
+    <div class="grid-2">
+      <div>
+        <p>O <strong>bullying</strong> é qualquer comportamento agressivo, intencional e repetitivo, praticado sem motivação evidente, que causa dor e ansiedade. Pode acontecer de forma verbal, física ou psicológica.</p>
         
-        <div class="help-box">
-            <ul>
-                <li>🤝 <strong>Na Escola:</strong> Procure a orientação pedagógica, psicólogo escolar ou um professor de sua confiança.</li>
-                <li>📞 <strong>CVV (Centro de Valorização da Vida):</strong> Ligação gratuita e anônima pelo número <strong>188</strong> ou pelo site <a href="https://www.cvv.org.br" target="_blank">cvv.org.br</a>.</li>
-                <li>🛡️ <strong>Canais de Denúncia:</strong> Ligue <strong>100</strong> para reportar violações de direitos humanos e bullying severo.</li>
-            </ul>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Portal Acolher - Projeto Escolar de Apoio ao Estudante.</p>
-    </footer>
-
-    <script>
-        const themeBtn = document.getElementById('toggle-theme');
-        themeBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            if (document.body.classList.contains('dark-mode')) {
-                themeBtn.textContent = '☀️ Tema Claro';
-            } else {
-                themeBtn.textContent = '🌙 Tema Escuro';
-            }
-        });
-    </script>
-</body>
-</html>v
+        <h3>Como identificar?</h3>
+        <ul>
+          <li>Apelidos pejorativos e piadas ofensivas recorrentes;</li>
+          <li>Isolamento forçado de colegas nos intervalos ou trabalhos;</li>
+          <li>Espalhar boatos ou mentiras;</li>
+          <li>Agressões físicas ou ameaças.</li>
+        </ul>
+      </div>
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Jovem sendo acolhido por amigo">
+      </div>
+    </div>
+  </section>
