@@ -1,23 +1,37 @@
-// 1. Alternar Modo Claro / Escuro
-const themeToggleBtn = document.getElementById('toggle-theme');
+// 1. Sistema de Navegação por Abas
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
 
-themeToggleBtn.addEventListener('click', () => {
+tabButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    tabButtons.forEach(btn => btn.classList.remove('active'));
+    tabContents.forEach(content => content.classList.remove('active'));
+
+    button.classList.add('active');
+    const tabId = button.getAttribute('data-tab');
+    document.getElementById(tabId).classList.add('active');
+  });
+});
+
+// 2. Alternar Modo Escuro / Claro
+const toggleThemeBtn = document.getElementById('toggle-theme');
+
+toggleThemeBtn.addEventListener('click', () => {
   document.body.classList.toggle('dark-mode');
   
   if (document.body.classList.contains('dark-mode')) {
-    themeToggleBtn.textContent = '☀️ Modo Claro';
+    toggleThemeBtn.textContent = '☀️ Modo Claro';
   } else {
-    themeToggleBtn.textContent = '🌙 Modo Escuro';
+    toggleThemeBtn.textContent = '🌙 Modo Escuro';
   }
 });
 
-// 2. Gerador de Mensagens Motivacionais
+// 3. Gerador de Mensagens
 const frases = [
-  "Sua voz tem valor. Nunca tenha medo de pedir ajuda!",
-  "Gentileza transforma ambientes. Seja o apoio de alguém hoje.",
-  "Está tudo bem dar um passo de cada vez. Respeite o seu tempo.",
-  "Respeitar as diferenças torna nossa escola mais rica e humana.",
-  "Você não precisa carregar todas as suas preocupações sozinho(a)."
+  "Sua presença na escola faz a diferença. Respeite seu próprio tempo!",
+  "A empatia é a capacidade de construir pontes onde antes havia muros.",
+  "Peça ajuda quando precisar. Isso demonstra coragem e autoconhecimento.",
+  "Pequenos gestos de gentileza podem mudar o dia de um colega."
 ];
 
 const btnPhrase = document.getElementById('btn-phrase');
@@ -28,38 +42,117 @@ btnPhrase.addEventListener('click', () => {
   phraseDisplay.textContent = `"${frases[randomIndex]}"`;
 });
 
-// 3. Termômetro de Emoções
+// 4. Check-in Emocional
 const moodButtons = document.querySelectorAll('.btn-mood');
-const moodFeedback = document.getElementById('mood-feedback');
-
-const respostasEmoções = {
-  "Bem! 🌟": "Que ótimo! Aproveite o dia para espalhar essa boa energia com seus colegas.",
-  "Ansioso(a) 🍃": "Respire fundo por 4 segundos e solte devagar. Um passo de cada vez!",
-  "Cansado(a) ☕": "Lembre-se de fazer pausas nos estudos. Descanso também é importante.",
-  "Triste 💙": "Sua emoção é válida. Se precisar, converse com alguém de sua confiança."
-};
+const moodResult = document.getElementById('mood-result');
 
 moodButtons.forEach(button => {
   button.addEventListener('click', () => {
-    const mood = button.getAttribute('data-mood');
-    moodFeedback.textContent = respostasEmoções[mood];
+    moodResult.textContent = button.getAttribute('data-msg');
   });
 });
 
-// 4. Quiz Interativo
-const quizButtons = document.querySelectorAll('.btn-quiz');
-const quizResult = document.getElementById('quiz-result');
+// 5. QUIZ COMPLETO INTERATIVO
+const quizData = [
+  {
+    question: "O que caracteriza o Bullying em relação a uma briga comum?",
+    options: [
+      { text: "Acontece apenas uma vez por impulso.", correct: false },
+      { text: "É uma violência intencional e repetitiva contra alguém.", correct: true },
+      { text: "Ocorre apenas pela internet.", correct: false }
+    ],
+    explanation: "O bullying envolve repetição e a intenção clara de humilhar ou prejudicar."
+  },
+  {
+    question: "Qual deve ser a atitude de quem presencia uma situação de Cyberbullying?",
+    options: [
+      { text: "Salvar prints, apoiar a vítima e avisar um adulto de confiança.", correct: true },
+      { text: "Encaminhar as piadas para outros grupos para avisar.", correct: false },
+      { text: "Ignorar, já que a internet não afeta a vida real.", correct: false }
+    ],
+    explanation: "Gravar evidências e notificar responsáveis ajuda a interromper a violência sem espalhar o dano."
+  },
+  {
+    question: "Pedir ajuda para cuidar da saúde emocional na escola significa que:",
+    options: [
+      { text: "A pessoa é fraca e não consegue resolver seus problemas.", correct: false },
+      { text: "Você está criando problemas desnecessários.", correct: false },
+      { text: "Você tem maturidade para reconhecer limites e se cuidar.", correct: true }
+    ],
+    explanation: "Reconhecer que precisa de apoio é um passo fundamental para o bem-estar e saúde mental."
+  }
+];
 
-quizButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    const isCorrect = button.getAttribute('data-correct') === 'true';
-    
-    if (isCorrect) {
-      quizResult.textContent = "✅ Exato! Apoiar quem precisa e avisar um responsável é a melhor atitude.";
-      quizResult.style.color = "#4caf50";
-    } else {
-      quizResult.textContent = "❌ Tente novamente. Atitudes passivas ou de deboche aumentam o problema.";
-      quizResult.style.color = "#f44336";
-    }
+let currentQuestionIndex = 0;
+let score = 0;
+
+const quizCounter = document.getElementById('quiz-counter');
+const quizQuestionText = document.getElementById('quiz-question-text');
+const quizOptionsContainer = document.getElementById('quiz-options-container');
+const quizFeedback = document.getElementById('quiz-feedback');
+const btnNextQuiz = document.getElementById('btn-next-quiz');
+const quizScreen = document.getElementById('quiz-screen');
+const quizFinalScreen = document.getElementById('quiz-final-screen');
+const quizScoreText = document.getElementById('quiz-score-text');
+const btnRestartQuiz = document.getElementById('btn-restart-quiz');
+
+function loadQuizQuestion() {
+  quizFeedback.textContent = "";
+  btnNextQuiz.style.display = "none";
+  
+  const currentData = quizData[currentQuestionIndex];
+  quizCounter.textContent = `Pergunta ${currentQuestionIndex + 1} de ${quizData.length}`;
+  quizQuestionText.textContent = currentData.question;
+  
+  quizOptionsContainer.innerHTML = "";
+  
+  currentData.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.classList.add('quiz-opt-btn');
+    btn.textContent = opt.text;
+    btn.addEventListener('click', () => selectQuizAnswer(opt, currentData.explanation));
+    quizOptionsContainer.appendChild(btn);
   });
+}
+
+function selectQuizAnswer(option, explanation) {
+  const buttons = quizOptionsContainer.querySelectorAll('.quiz-opt-btn');
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (option.correct) {
+    score++;
+    quizFeedback.textContent = `✅ Correto! ${explanation}`;
+    quizFeedback.style.color = "#2b6cb0";
+  } else {
+    quizFeedback.textContent = `❌ Incorreto. ${explanation}`;
+    quizFeedback.style.color = "#e53e3e";
+  }
+
+  btnNextQuiz.style.display = "block";
+}
+
+btnNextQuiz.addEventListener('click', () => {
+  currentQuestionIndex++;
+  if (currentQuestionIndex < quizData.length) {
+    loadQuizQuestion();
+  } else {
+    showQuizResults();
+  }
 });
+
+function showQuizResults() {
+  quizScreen.style.display = "none";
+  quizFinalScreen.style.display = "block";
+  quizScoreText.textContent = `Você acertou ${score} de ${quizData.length} perguntas!`;
+}
+
+btnRestartQuiz.addEventListener('click', () => {
+  currentQuestionIndex = 0;
+  score = 0;
+  quizFinalScreen.style.display = "none";
+  quizScreen.style.display = "block";
+  loadQuizQuestion();
+});
+
+// Inicializa o Quiz ao carregar a página
+loadQuizQuestion();
